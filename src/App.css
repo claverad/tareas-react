@@ -6,6 +6,31 @@
   margin-top: 1.2rem;
 }
 
+.card-buttons-carrito {
+  margin: 1rem 2rem;
+  padding: 2rem 4rem;
+  gap: 5rem 5rem;
+}
+
+.card-buttons-carrito img {
+  width: 60px;
+  height: 60px;
+  gap: 10px;
+  padding: 5px;
+  margin-right: 15px;
+}
+
+.card-buttons-carrito span {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.card-buttons-carrito button {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 10px;
+}
+
 /* Flex horizontal para las cards de pizza */
 .pizza-list {
   display: flex;
