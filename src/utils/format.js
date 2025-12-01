@@ -1,4 +1,7 @@
 export function formatNumber(number) {
+    if (number === undefined || number === null || isNaN(number)) {
+        return '0';
+    }
     return number.toLocaleString('es-CL', {
         minimumFractionDigits: 0,
         maximumFractionDigits: 2,

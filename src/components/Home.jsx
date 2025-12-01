@@ -1,12 +1,29 @@
 
 import Header from './Header';
 import CardPizza from './CardPizza';
-import { useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import { pizzas } from '../pizzas';
 
 const Home = () => {
 
-    const [listaPizzas, setListaPizzas] = useState(pizzas);
+    //const [listaPizzas, setListaPizzas] = useState(pizzas);
+    const [listaPizzas, setListaPizzas] = useState([]);
+
+    useEffect(() => {
+        consultarApi();
+    }, []);
+
+    const consultarApi = async () => {
+        try {
+            const respuesta = await fetch('http://localhost:5000/api/pizzas');
+            const datos = await respuesta.json();
+            setListaPizzas(datos);
+        } catch (error) {
+            console.log('Error al consultar la API:', error);
+        }
+        setListaPizzas(datos);
+    }
+
 
     return (
         <>

@@ -6,6 +6,7 @@ import Footer from './components/Footer.jsx';
 import RegisterPage from './components/RegisterPage.jsx';
 import Login from './components/Login.jsx';
 import Cart from './components/Cart.jsx';
+import Pizza from './components/Pizza.jsx';
 
 
 function App() {
@@ -15,9 +16,10 @@ function App() {
       <div>
         <Navbar />
         {/* <Home /> */}
+        <Pizza />
         {/* <RegisterPage /> */}
         {/* <Login /> */}
-        <Cart />
+        {/* <Cart /> */}
         <Footer />
       </div>
     </>

@@ -193,3 +193,59 @@ nav a:hover {
   font-weight: bold;
   border-radius: 10px;
 }
+
+/* Estilos para el componente Pizza */
+.pizza-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.pizza-container .card-body {
+  max-width: 600px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  text-align: center;
+}
+
+.pizza-container .card-body h3 {
+  font-size: 24px;
+  margin: 15px 0;
+  color: #111;
+}
+
+.pizza-container .card-body p {
+  font-size: 18px;
+  margin: 15px 0;
+  color: #333;
+}
+
+.pizza-container .card-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.pizza-container .card-body li {
+  padding: 5px 0;
+  color: #555;
+}
+
+.pizza-container .card-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pizza-description {
+  text-align: justify;
+  line-height: 1.6;
+  margin-top: 15px;
+}
