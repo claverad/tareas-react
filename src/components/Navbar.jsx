@@ -2,9 +2,11 @@ import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import { formatNumber } from '../utils/format.js';
+import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext.jsx';
 
 const NavbarComponent = () => {
-    const total = 25000;
+    const { total } = useCart();
     const token = false;
 
     return (
@@ -14,20 +16,21 @@ const NavbarComponent = () => {
                 <Navbar.Toggle aria-controls="basic-navbar-nav" />
                 <Navbar.Collapse id="basic-navbar-nav">
                     <Nav className="me-auto">
-                        <Nav.Link href="/">🍕 Home</Nav.Link>
+                        <Link to="/" className="text-white ms-3 text-decoration-none">🍕 Home</Link>
                     </Nav>
+                    <Link to="/menu" className="text-white ms-3 text-decoration-none">Menu</Link>
                     {token ? (
                         <Nav>
-                            <Nav.Link href="/menu">🔓 Profile</Nav.Link>
-                            <Nav.Link href="/contacto">🔓 Logout</Nav.Link>
+                            <Link to="/profile" className="text-white ms-3 text-decoration-none">🔓 Profile</Link>
+                            <Link to="/logout" className="text-white ms-3 text-decoration-none">🔓 Logout</Link>
                         </Nav>
                     ) : <Nav>
-                        <Nav.Link href="/menu">🔐 Login</Nav.Link>
-                        <Nav.Link href="/contacto">🔐 Register</Nav.Link>
+                        <Link to="/login" className="text-white ms-3 text-decoration-none">🔐 Login</Link>
+                        <Link to="/register" className="text-white ms-3 text-decoration-none">🔐 Register</Link>
                     </Nav>}
                     {total > 0 && (
                         <Nav>
-                            <Nav.Link href="/cart">🛒 Total: $ {formatNumber(total)}</Nav.Link>
+                            <Link to="/cart" className="text-white ms-3 text-decoration-none">🛒 Total: $ {formatNumber(total)}</Link>
                         </Nav>
                     )}
                 </Navbar.Collapse>

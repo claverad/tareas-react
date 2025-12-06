@@ -1,8 +1,7 @@
 
-import Header from './Header';
+import Header from '../components/Header';
 import CardPizza from './CardPizza';
-import { use, useEffect, useState } from 'react';
-import { pizzas } from '../pizzas';
+import { useEffect, useState } from 'react';
 
 const Home = () => {
 
@@ -21,7 +20,6 @@ const Home = () => {
         } catch (error) {
             console.log('Error al consultar la API:', error);
         }
-        setListaPizzas(datos);
     }
 
 
