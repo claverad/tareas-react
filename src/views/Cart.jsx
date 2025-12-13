@@ -1,9 +1,11 @@
 
 import { formatNumber, capitalizeFirstLetter } from '../utils/format.js';
 import { useCart } from '../context/CartContext.jsx';
+import { useAuthContext } from '../context/AuthContext';
 
 const Cart = () => {
     const { cart, total, addToCart, removeFromCart, clearCart } = useCart();
+    const { isAuthenticated } = useAuthContext();
 
     return (
         <div>
@@ -24,7 +26,7 @@ const Cart = () => {
                 </ul>
             )}
             <p>Total: ${formatNumber(total)}</p>
-            <button className="btn btn-success">Pagar</button>
+            <button className="btn btn-success" disabled={!isAuthenticated}>Pagar</button>
         </div>
     );
 }

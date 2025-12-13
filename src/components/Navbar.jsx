@@ -4,11 +4,12 @@ import Navbar from 'react-bootstrap/Navbar';
 import { formatNumber } from '../utils/format.js';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
+import { useAuthContext } from '../context/AuthContext';
 
 const NavbarComponent = () => {
     const { total } = useCart();
-    const token = false;
-
+    const { isAuthenticated } = useAuthContext();
+    console.log("isAuthenticated: ", isAuthenticated);
     return (
         <Navbar bg="dark" variant="dark" expand="lg">
             <Container>
@@ -19,7 +20,7 @@ const NavbarComponent = () => {
                         <Link to="/" className="text-white ms-3 text-decoration-none">🍕 Home</Link>
                     </Nav>
                     <Link to="/menu" className="text-white ms-3 text-decoration-none">Menu</Link>
-                    {token ? (
+                    {isAuthenticated ? (
                         <Nav>
                             <Link to="/profile" className="text-white ms-3 text-decoration-none">🔓 Profile</Link>
                             <Link to="/logout" className="text-white ms-3 text-decoration-none">🔓 Logout</Link>

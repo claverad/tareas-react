@@ -1,5 +1,7 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuthContext } from '../context/AuthContext';
 
 const Login = () => {
 
@@ -8,6 +10,8 @@ const Login = () => {
     const [errorCampos, setCampos] = useState(false);
     const [errorLargoContrasenas, setLargoContrasenas] = useState(false);
     const [mensaje, setMensaje] = useState(false);
+    const navigate = useNavigate();
+    const { login, isAuthenticated } = useAuthContext();
 
     const validarFormulario = (e) => {
         e.preventDefault()
@@ -30,13 +34,13 @@ const Login = () => {
         //Eliminar mensaje de error
         setLargoContrasenas(false)
 
-        if (email === "correo@pruebas.cl" && contrasena === "123456") {
-            alert("¡Inicio de sesión exitoso!");
-            setMensaje(true);
-        } else {
-            alert("Correo o contraseña incorrecta");
-            setMensaje(false);
+        try {
+            login(email, contrasena);
+            navigate("/home");
+        } catch (error) {
+            console.log(error);
         }
+
         // Limpiar el formulario
         setEmail("");
         setContrasena("");

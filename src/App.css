@@ -82,7 +82,9 @@
 .card-subtitle {
   font-size: 1.2rem;
   margin-top: 1rem;
-  color: #ffd700 !important;
+  color: #d4322c !important;
+  /* Rojo pepperoni */
+  font-weight: bold;
 }
 
 .card ul {
@@ -194,54 +196,193 @@ nav a:hover {
   border-radius: 10px;
 }
 
-/* Estilos para el componente Pizza */
+/* Estilos mejorados para el componente Pizza - Consistente con Home */
 .pizza-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  padding: 20px;
+  min-height: calc(100vh - 80px);
+  /* Resta altura del navbar */
+  padding: 1rem;
+  background-color: #1b1b1b;
+  /* Mismo fondo oscuro que home */
 }
 
-.pizza-container .card-body {
-  max-width: 600px;
+.pizza-detail {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  max-width: 1200px;
+  max-height: calc(100vh - 120px);
+  /* Limita la altura */
   width: 100%;
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  padding: 30px;
-  text-align: center;
+  background: #fff;
+  /* Fondo blanco limpio */
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  padding: 1.5rem;
 }
 
-.pizza-container .card-body h3 {
-  font-size: 24px;
-  margin: 15px 0;
+.pizza-image-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: 16px;
+  padding: 1rem;
+  max-width: 450px;
+}
+
+.pizza-detail-image {
+  width: 100%;
+  height: 350px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+  object-position: center;
+}
+
+.pizza-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem;
+  overflow-y: auto;
+  /* Permite scroll interno si es necesario */
+}
+
+.pizza-title {
+  font-size: 2rem;
+  font-weight: bold;
   color: #111;
+  /* Negro para contraste en fondo blanco */
+  margin-bottom: 0.5rem;
+  text-transform: capitalize;
 }
 
-.pizza-container .card-body p {
-  font-size: 18px;
-  margin: 15px 0;
-  color: #333;
+.pizza-description {
+  font-size: 0.95rem;
+  color: #555;
+  /* Gris oscuro */
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  text-align: justify;
 }
 
-.pizza-container .card-body ul {
+.pizza-ingredients {
+  background: #f8f9fa;
+  /* Gris claro suave */
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  border: 2px solid #e0e0e0;
+}
+
+.pizza-ingredients h4 {
+  font-size: 1.1rem;
+  color: #111;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.pizza-ingredients ul {
   list-style: none;
   padding: 0;
-  margin: 10px 0;
+  margin: 0;
 }
 
-.pizza-container .card-body li {
-  padding: 5px 0;
-  color: #555;
+.pizza-ingredients li {
+  font-size: 0.95rem;
+  color: #333;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #e0e0e0;
 }
 
-.pizza-container .card-body img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  margin-top: 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+.pizza-ingredients li:last-child {
+  border-bottom: none;
+}
+
+.pizza-price-section {
+  margin-bottom: 1rem;
+}
+
+.pizza-price {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #d4322c;
+  /* Rojo pepperoni - consistente */
+  text-align: center;
+  padding: 0.8rem;
+  background: transparent;
+  border-radius: 12px;
+  border: 3px solid #d4322c;
+  box-shadow: 0 2px 8px rgba(212, 50, 44, 0.15);
+}
+
+.pizza-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.pizza-actions button {
+  flex: 1 1 50%;
+  /* Ambos botones ocupan exactamente 50% del espacio */
+  max-width: calc(50% - 0.5rem);
+  /* Resta la mitad del gap */
+  padding: 0.9rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+  /* Evita que el texto se rompa en líneas */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Los estilos btn-primary y btn-secondary ya están definidos globalmente */
+/* Aquí forzamos el mismo ancho para ambos */
+.pizza-actions .btn-primary,
+.pizza-actions .btn-secondary {
+  width: auto !important;
+  /* Sobrescribe el width: 100% del .btn-primary global */
+  flex: 1 1 0 !important;
+  /* Ambos crecen igual desde base 0 */
+  max-width: none !important;
+  /* Sin límite máximo */
+  min-width: 0 !important;
+  /* Permite que flex funcione */
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+  .pizza-detail {
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+
+  .pizza-title {
+    font-size: 2rem;
+  }
+
+  .pizza-price {
+    font-size: 1.5rem;
+  }
+
+  .pizza-actions {
+    flex-direction: column;
+  }
+
+  .pizza-actions button {
+    width: 100%;
+  }
 }
 
 .pizza-description {

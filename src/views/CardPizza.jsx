@@ -1,10 +1,12 @@
 
 import { formatNumber } from '../utils/format.js';
 import { useCart } from '../context/CartContext.jsx';
+import { useNavigate } from 'react-router-dom';
 
 const CardPizza = (props) => {
 
-    const { cart, total, addToCart, removeFromCart, clearCart } = useCart();
+    const { addToCart } = useCart();
+    const navigate = useNavigate();
 
     return (
         <div className="card" style={{ width: '18rem' }}>
@@ -19,7 +21,7 @@ const CardPizza = (props) => {
                 </ul>
                 <h6 className="card-subtitle mb-2 text-muted">${formatNumber(props.price)}</h6>
                 <div className="card-buttons">
-                    <button className="btn btn-secondary" >Ver más</button>
+                    <button className="btn btn-secondary" onClick={() => navigate(`/pizza/${props.id}`)}>Ver más</button>
                     <button className="btn btn-primary" onClick={() => addToCart(props)}>Añadir</button>
                 </div>
             </div>
