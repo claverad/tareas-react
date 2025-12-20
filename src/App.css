@@ -459,3 +459,94 @@ nav a:hover {
 .btn-primary:active {
   transform: translateY(0);
 }
+
+/* Estilos para el componente Cart */
+.cart-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.cart-container h2 {
+  color: #111;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+}
+
+.cart-container p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.cart-total {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #d4322c;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-top: 2px solid #e0e0e0;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.cart-container .btn-success {
+  padding: 0.875rem 2rem;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+.cart-container .card-buttons-carrito {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.cart-container .card-buttons-carrito li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.cart-container .card-buttons-carrito img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.cart-container .card-buttons-carrito li>span:first-of-type {
+  flex: 1;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #111;
+}
+
+/* Agrupar botones de cantidad */
+.cart-container .card-buttons-carrito .quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-container .card-buttons-carrito button {
+  margin: 0 !important;
+  padding: 0.4rem 0.8rem;
+  font-size: 1rem;
+}
+
+.cart-container .card-buttons-carrito .quantity-controls span {
+  min-width: 30px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}

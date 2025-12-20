@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
-
+import { useAuthContext } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 const RegisterPage = () => {
     //Estado del formulario
     const [email, setEmail] = useState("");
@@ -10,6 +11,12 @@ const RegisterPage = () => {
     const [errorContrasenas, setContrasenas] = useState(false);
     const [errorLargoContrasenas, setLargoContrasenas] = useState(false);
     const [mensajeExito, setMensajeExito] = useState(false);
+    const { register } = useAuthContext();
+    const navigate = useNavigate();
+    const handleRegister = () => {
+        register(email, contrasena);
+        navigate('/home');
+    };
 
     const validarFormulario = (e) => {
         e.preventDefault()

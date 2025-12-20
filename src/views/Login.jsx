@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../context/AuthContext';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const Login = () => {
 
@@ -11,9 +13,9 @@ const Login = () => {
     const [errorLargoContrasenas, setLargoContrasenas] = useState(false);
     const [mensaje, setMensaje] = useState(false);
     const navigate = useNavigate();
-    const { login, isAuthenticated } = useAuthContext();
+    const { login, checkPerfil } = useAuthContext();
 
-    const validarFormulario = (e) => {
+    const validarFormulario = async (e) => {
         e.preventDefault()
         console.log("Email:", email);
         console.log("Contraseña:", contrasena);
@@ -34,20 +36,20 @@ const Login = () => {
         //Eliminar mensaje de error
         setLargoContrasenas(false)
 
-        try {
-            login(email, contrasena);
-            navigate("/home");
-        } catch (error) {
-            console.log(error);
-        }
+        const success = await login(email, contrasena);
 
-        // Limpiar el formulario
-        setEmail("");
-        setContrasena("");
+        if (success) {
+            checkPerfil();
+            navigate("/home");
+            // Limpiar el formulario
+            setEmail("");
+            setContrasena("");
+        }
     }
 
     return (
         <>
+            <ToastContainer />
             <form className="formulario" onSubmit={validarFormulario}>
                 <h2>Inicio de Sesión</h2>
                 <div className="form-group">
